@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T01:17:39.576430Z",
+  "updated_at": "2026-11-30T18:46:34.089285Z",
   "tickers": {
     "SPY": {
       "ticker": "SPY",
@@ -3297,7 +3297,7 @@
     },
     "SNDK": {
       "ticker": "SNDK",
-      "close": 85.36,
+      "close": 94.3949966430664,
       "as_of": "30-11",
       "updated_at": "2026-11-28T02:46:11Z",
       "daily": {
