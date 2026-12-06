@@ -1,3 +1,16 @@
+/* تسريع الأداء: Number.prototype.toLocaleString() بلا معطيات بطيئة جدًا في متصفحات Chromium (~15µs للاستدعاء الواحد
+   × عشرات الآلاف من الخلايا في كل رسم). نستخدم Intl.NumberFormat مخزّنًا (~0.8µs) بنفس المخرجات تمامًا للاستدعاء الافتراضي؛
+   أي استدعاء بمعطيات (لغة/خيارات) يمرّ إلى الدالة الأصلية كما هو. */
+(function () {
+  try {
+    var nf = new Intl.NumberFormat();
+    var orig = Number.prototype.toLocaleString;
+    Number.prototype.toLocaleString = function (l, o) {
+      return l === undefined && o === undefined ? nf.format(this) : orig.call(this, l, o);
+    };
+  } catch (e) {}
+})();
+
 const INDEX_TICKERS = [
   { symbol: "SPY", name: "SPDR S&P 500", color: "#0D9488" },
   { symbol: "QQQ", name: "Invesco QQQ", color: "#2563EB" },
@@ -920,7 +933,7 @@ function renderTotTable() {
   });
   if (close != null && !barDone) html += greenBarRow(canDelta, n, close);
   html += "</tbody></table></div>";
-  host.innerHTML = html;
+  oiSetHostHtml(host, html);
 }
 
 /** تصدير المجموع ككل إلى ورقة Excel (نفس تخطيط الويب: كول يسارًا وبوت يمينًا) */
@@ -1813,6 +1826,53 @@ async function refresh() {
   }
 }
 
+/* ===== تسريع الجداول الكبيرة جدًا (مثل «كل السترايكات» لـ SPX/NDX) =====
+   الوقت يتناسب مع عدد الخلايا (تحليل HTML + التخطيط + الرسم). عند تجاوز الصفوف OI_WIN_MIN_ROWS يُرسم أولًا نطاق
+   حول سطر الإغلاق (±OI_WIN_HALF صف) مع سطرين «إظهار الكل» في الأعلى والأسفل؛ زر واحد يعرض الجدول كاملًا بلا فقد بيانات
+   (والتصدير إلى Excel لا يتأثر لأنه يقرأ من البيانات لا من الصفحة). الجداول ≤ OI_WIN_MIN_ROWS صف لا تتغير إطلاقًا. */
+var OI_WIN_MIN_ROWS = 300, OI_WIN_HALF = 90;
+function oiSetHostHtml(host, html) {
+  try {
+    var key = [state.ticker, state.expiration, state.days, state.strikes, state.totMode ? 1 : 0, state.tawafuqMode ? 1 : 0, state.seriesMode ? 1 : 0, state.x3Mode ? 1 : 0].join("|");
+    if (host.__oiWinKey !== key) { host.__oiWinKey = key; host.__oiWinFull = false; }
+    if (!host.__oiWinFull) {
+      var a = html.indexOf("<tbody>"), z = html.lastIndexOf("</tbody>");
+      if (a >= 0 && z > a) {
+        var parts = html.slice(a + 7, z).split("</tr>");
+        if (parts.length && !parts[parts.length - 1].trim()) parts.pop();
+        var n = parts.length;
+        if (n > OI_WIN_MIN_ROWS) {
+          var bar = -1, i;
+          for (i = 0; i < n; i++) { if (parts[i].indexOf('class="close-bar"') >= 0) { bar = i; break; } }
+          var cm = bar >= 0 ? /colspan="(\d+)"/.exec(parts[bar]) : null;
+          var from = Math.max(0, bar - OI_WIN_HALF), to = Math.min(n, bar + OI_WIN_HALF + 1);
+          if (cm && (from > 5 || n - to > 5)) {
+            var cols = cm[1];
+            function more(cnt, arrow) {
+              return '<tr class="oi-more"><td colspan="' + cols + '" style="text-align:center;padding:0"><button type="button" class="oi-more-btn" ' +
+                'style="width:100%;padding:7px 10px;background:transparent;color:inherit;border:1px dashed currentColor;opacity:.75;cursor:pointer;font:inherit">' +
+                arrow + " إظهار كل السترايكات (" + cnt + " مخفية لتسريع العرض) " + arrow + "</button></td></tr>";
+            }
+            var win = (from > 0 ? more(from, "\u25B2") : "") + parts.slice(from, to).join("</tr>") + "</tr>" + (to < n ? more(n - to, "\u25BC") : "");
+            host.innerHTML = html.slice(0, a + 7) + win + html.slice(z);
+            var btns = host.querySelectorAll(".oi-more-btn");
+            for (i = 0; i < btns.length; i++) {
+              btns[i].onclick = function () {
+                var b0 = host.querySelector(".close-bar"), y0 = b0 ? b0.getBoundingClientRect().top : null;
+                host.__oiWinFull = true;
+                renderTable();
+                try { var b1 = host.querySelector(".close-bar"); if (y0 != null && b1) window.scrollBy(0, b1.getBoundingClientRect().top - y0); } catch (e) {}
+              };
+            }
+            return;
+          }
+        }
+      }
+    }
+  } catch (eWin) {}
+  host.innerHTML = html;
+}
+
 function greenBarRow(canDelta, n, close, canSigma, canSum) {
   var extra = (canDelta ? 1 : 0) + (canSigma ? 1 : 0) + (typeof canSum === "number" ? canSum : canSum ? 1 : 0);
   var cols = n * 2 + 1 + extra * 2;
@@ -2389,7 +2449,7 @@ function renderSeriesTable() {
     html += greenBarRow(canDelta, pullDates.length, close, false,(canSum ? 1 : 0) + (canGrow ? 1 : 0));
   }
   html += "</tbody></table></div>";
-  host.innerHTML = html;
+  oiSetHostHtml(host, html);
 }
 
 
@@ -2925,7 +2985,7 @@ function renderTawafuqTable() {
     html += greenBarRow(false, nCols, close, canSum);
   }
   html += "</tbody></table></div>";
-  host.innerHTML = html;
+  oiSetHostHtml(host, html);
 }
 
 /** خلية مجموع الأوبن (ويب): الرقم + دائرة الترتيب 1-4 */
@@ -3287,7 +3347,7 @@ function renderTable() {
     html += greenBarRow(canDelta, pullDates.length, close, canSigma,(canSum ? 1 : 0) + (canGrow ? 1 : 0));
   }
   html += "</tbody></table></div>";
-  host.innerHTML = html;
+  oiSetHostHtml(host, html);
 }
 
 
