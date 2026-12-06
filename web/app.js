@@ -1848,7 +1848,7 @@ function oiBarCols(canDelta, n, canSigma, canSum) {
 
 function oiWinKeyCheck(host) {
   var key = [state.ticker, state.expiration, state.days, state.strikes, state.totMode ? 1 : 0, state.tawafuqMode ? 1 : 0, state.seriesMode ? 1 : 0, state.x3Mode ? 1 : 0].join("|");
-  if (host.__oiWinKey !== key) { host.__oiWinKey = key; host.__oiWinFull = false; }
+  if (host.__oiWinKey !== key) { host.__oiWinKey = key; host.__oiWinFull = false; host.__oiExU = 0; host.__oiExD = 0; }
 }
 
 /** خطة النطاق: null = ارسم كل الصفوف كما كان؛ وإلا {from,to,n,cols} (فهارس الصفوف المرسومة [from,to)) */
@@ -1861,17 +1861,48 @@ function oiWinPlan(host, rows, close, cols) {
     var half = Math.max(OI_WIN_MIN_HALF, Math.min(OI_WIN_MAX_HALF, Math.floor(OI_WIN_CELLS / cols / 2)));
     var bar = n, i;
     for (i = 0; i < n; i++) { if (rows[i].strike > close) { bar = i; break; } }
-    var from = Math.max(0, bar - half), to = Math.min(n, bar + half);
+    var from = Math.max(0, bar - half - (host.__oiExU || 0)), to = Math.min(n, bar + half + (host.__oiExD || 0));
     if (from <= 5 && n - to <= 5) return null;
     return { from: from, to: to, n: n, cols: cols };
   } catch (e) { return null; }
 }
 
 function oiMoreRowHtml(cols, cnt, arrow) {
-  return '<tr class="oi-more"><td colspan="' + cols + '" style="text-align:center;padding:0"><button type="button" class="oi-more-btn" ' +
+  var dir = arrow === "\u25B2" ? "up" : "down";
+  return '<tr class="oi-more" data-dir="' + dir + '"><td colspan="' + cols + '" style="text-align:center;padding:0"><button type="button" class="oi-more-btn" ' +
     'style="width:100%;padding:7px 10px;background:transparent;color:inherit;border:1px dashed currentColor;opacity:.75;cursor:pointer;font:inherit">' +
-    arrow + " إظهار كل السترايكات (" + cnt + " مخفية لتسريع العرض) " + arrow + "</button></td></tr>";
+    arrow + " " + cnt + " سترايك إضافي — يظهر تلقائيًا عند التمرير (أو اضغط للعرض الكامل) " + arrow + "</button></td></tr>";
 }
+
+/** تمرير تلقائي: عند اقتراب سطر «إضافي» من الشاشة يُوسَّع النطاق في تلك الجهة دون أي ضغط */
+(function () {
+  var busy = false, pend = false;
+  function check() {
+    pend = false;
+    if (busy) return;
+    var host = document.getElementById("tableHost");
+    if (!host || host.__oiWinFull) return;
+    var rows = host.querySelectorAll("tr.oi-more"), i, vh = window.innerHeight || 800;
+    for (i = 0; i < rows.length; i++) {
+      var r = rows[i].getBoundingClientRect();
+      if (r.bottom > -250 && r.top < vh + 250) {
+        busy = true;
+        var up = rows[i].getAttribute("data-dir") === "up", step = 50;
+        var b0 = host.querySelector(".close-bar"), y0 = b0 ? b0.getBoundingClientRect().top : null;
+        if (up) host.__oiExU = (host.__oiExU || 0) + step; else host.__oiExD = (host.__oiExD || 0) + step;
+        try { renderTable(); } catch (e) {}
+        try { var b1 = host.querySelector(".close-bar"); if (y0 != null && b1) window.scrollBy(0, b1.getBoundingClientRect().top - y0); } catch (e2) {}
+        setTimeout(function () { busy = false; }, 150);
+        return;
+      }
+    }
+  }
+  document.addEventListener("scroll", function () {
+    if (pend) return;
+    pend = true;
+    (window.requestAnimationFrame || setTimeout)(check);
+  }, true);
+})();
 
 function oiBindMore(host) {
   var btns = host.querySelectorAll(".oi-more-btn"), i;
@@ -1901,7 +1932,7 @@ function oiSetHostHtml(host, html) {
         if (cm && n * Number(cm[1]) > OI_WIN_TRIGGER) {
           var cols = Number(cm[1]);
           var half = Math.max(OI_WIN_MIN_HALF, Math.min(OI_WIN_MAX_HALF, Math.floor(OI_WIN_CELLS / cols / 2)));
-          var from = Math.max(0, bar - half), to = Math.min(n, bar + half + 1);
+          var from = Math.max(0, bar - half - (host.__oiExU || 0)), to = Math.min(n, bar + half + 1 + (host.__oiExD || 0));
           if (from > 5 || n - to > 5) {
             var win = (from > 0 ? oiMoreRowHtml(cols, from, "\u25B2") : "") + parts.slice(from, to).join("</tr>") + "</tr>" + (to < n ? oiMoreRowHtml(cols, n - to, "\u25BC") : "");
             host.innerHTML = html.slice(0, a + 7) + win + html.slice(z);
