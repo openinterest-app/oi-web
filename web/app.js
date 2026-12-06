@@ -912,8 +912,14 @@ function renderTotTable() {
   });
   var inl = totInlineInfo(rows, n, canDelta);
   var barDone = false;
+  var __w = oiWinPlan(host, rows, close, oiBarCols(canDelta, n, false, 0));
   rows.forEach(function (r, ri) {
     if (close != null && !barDone && r.strike > close) { html += greenBarRow(canDelta, n, close); barDone = true; }
+    if (__w) {
+      if (ri === __w.from && __w.from > 0) html += oiMoreRowHtml(__w.cols, __w.from, "\u25B2");
+      if (ri === __w.to && __w.to < __w.n) html += oiMoreRowHtml(__w.cols, __w.n - __w.to, "\u25BC");
+      if (ri < __w.from || ri >= __w.to) return;
+    }
     var above = close != null && r.strike > close, below = close != null && r.strike < close;
     var callCls = below || (close != null && r.strike === close) ? "itm" : "otm";
     var putCls = above || (close != null && r.strike === close) ? "itm" : "otm";
@@ -1826,44 +1832,80 @@ async function refresh() {
   }
 }
 
-/* ===== تسريع الجداول الكبيرة جدًا (مثل «كل السترايكات» لـ SPX/NDX) =====
-   الوقت يتناسب مع عدد الخلايا (تحليل HTML + التخطيط + الرسم). عند تجاوز الصفوف OI_WIN_MIN_ROWS يُرسم أولًا نطاق
-   حول سطر الإغلاق (±OI_WIN_HALF صف) مع سطرين «إظهار الكل» في الأعلى والأسفل؛ زر واحد يعرض الجدول كاملًا بلا فقد بيانات
-   (والتصدير إلى Excel لا يتأثر لأنه يقرأ من البيانات لا من الصفحة). الجداول ≤ OI_WIN_MIN_ROWS صف لا تتغير إطلاقًا. */
-var OI_WIN_MIN_ROWS = 300, OI_WIN_HALF = 90;
+/* ===== تسريع الجداول الكبيرة (عدد الخلايا = صفوف × أعمدة) =====
+   الوقت يتناسب مع عدد الخلايا (بناء النص + تحليل HTML + التخطيط + الرسم). عندما يتجاوز عدد الخلايا OI_WIN_TRIGGER
+   يُبنى ويُرسم أولًا نطاق حول سطر الإغلاق (يتسع تلقائيًا حتى ≈ OI_WIN_CELLS خلية، بين OI_WIN_MIN_HALF و OI_WIN_MAX_HALF صفًا
+   في كل جهة) مع سطر «إظهار كل السترايكات» في الأعلى والأسفل. الضغط عليه يعرض الجدول كاملًا بلا فقد بيانات (مطابق للأصل حرفيًا)،
+   وتصدير Excel لا يتأثر لأنه يقرأ من البيانات لا من الصفحة. الجداول الأصغر لا تتغير إطلاقًا.
+   لتعطيل الميزة كليًا: اجعل OI_WIN_TRIGGER رقمًا ضخمًا (مثل 1e9). */
+var OI_WIN_TRIGGER = 8000, OI_WIN_CELLS = 5000, OI_WIN_MIN_HALF = 25, OI_WIN_MAX_HALF = 90;
+
+/** نفس معادلة عدد أعمدة greenBarRow (= عدد خلايا الصف) */
+function oiBarCols(canDelta, n, canSigma, canSum) {
+  var extra = (canDelta ? 1 : 0) + (canSigma ? 1 : 0) + (typeof canSum === "number" ? canSum : canSum ? 1 : 0);
+  return n * 2 + 1 + extra * 2;
+}
+
+function oiWinKeyCheck(host) {
+  var key = [state.ticker, state.expiration, state.days, state.strikes, state.totMode ? 1 : 0, state.tawafuqMode ? 1 : 0, state.seriesMode ? 1 : 0, state.x3Mode ? 1 : 0].join("|");
+  if (host.__oiWinKey !== key) { host.__oiWinKey = key; host.__oiWinFull = false; }
+}
+
+/** خطة النطاق: null = ارسم كل الصفوف كما كان؛ وإلا {from,to,n,cols} (فهارس الصفوف المرسومة [from,to)) */
+function oiWinPlan(host, rows, close, cols) {
+  try {
+    oiWinKeyCheck(host);
+    if (host.__oiWinFull || close == null || !rows) return null;
+    var n = rows.length;
+    if (n * cols <= OI_WIN_TRIGGER) return null;
+    var half = Math.max(OI_WIN_MIN_HALF, Math.min(OI_WIN_MAX_HALF, Math.floor(OI_WIN_CELLS / cols / 2)));
+    var bar = n, i;
+    for (i = 0; i < n; i++) { if (rows[i].strike > close) { bar = i; break; } }
+    var from = Math.max(0, bar - half), to = Math.min(n, bar + half);
+    if (from <= 5 && n - to <= 5) return null;
+    return { from: from, to: to, n: n, cols: cols };
+  } catch (e) { return null; }
+}
+
+function oiMoreRowHtml(cols, cnt, arrow) {
+  return '<tr class="oi-more"><td colspan="' + cols + '" style="text-align:center;padding:0"><button type="button" class="oi-more-btn" ' +
+    'style="width:100%;padding:7px 10px;background:transparent;color:inherit;border:1px dashed currentColor;opacity:.75;cursor:pointer;font:inherit">' +
+    arrow + " إظهار كل السترايكات (" + cnt + " مخفية لتسريع العرض) " + arrow + "</button></td></tr>";
+}
+
+function oiBindMore(host) {
+  var btns = host.querySelectorAll(".oi-more-btn"), i;
+  for (i = 0; i < btns.length; i++) {
+    btns[i].onclick = function () {
+      var b0 = host.querySelector(".close-bar"), y0 = b0 ? b0.getBoundingClientRect().top : null;
+      host.__oiWinFull = true;
+      renderTable();
+      try { var b1 = host.querySelector(".close-bar"); if (y0 != null && b1) window.scrollBy(0, b1.getBoundingClientRect().top - y0); } catch (e) {}
+    };
+  }
+}
+
+/** يضع HTML الجدول؛ للرسّامات التي لم تُقطع صفوفها أثناء البناء يقطع النص نفسه (احتياط) */
 function oiSetHostHtml(host, html) {
   try {
-    var key = [state.ticker, state.expiration, state.days, state.strikes, state.totMode ? 1 : 0, state.tawafuqMode ? 1 : 0, state.seriesMode ? 1 : 0, state.x3Mode ? 1 : 0].join("|");
-    if (host.__oiWinKey !== key) { host.__oiWinKey = key; host.__oiWinFull = false; }
+    oiWinKeyCheck(host);
+    if (html.indexOf('class="oi-more"') >= 0) { host.innerHTML = html; oiBindMore(host); return; }
     if (!host.__oiWinFull) {
       var a = html.indexOf("<tbody>"), z = html.lastIndexOf("</tbody>");
       if (a >= 0 && z > a) {
         var parts = html.slice(a + 7, z).split("</tr>");
         if (parts.length && !parts[parts.length - 1].trim()) parts.pop();
-        var n = parts.length;
-        if (n > OI_WIN_MIN_ROWS) {
-          var bar = -1, i;
-          for (i = 0; i < n; i++) { if (parts[i].indexOf('class="close-bar"') >= 0) { bar = i; break; } }
-          var cm = bar >= 0 ? /colspan="(\d+)"/.exec(parts[bar]) : null;
-          var from = Math.max(0, bar - OI_WIN_HALF), to = Math.min(n, bar + OI_WIN_HALF + 1);
-          if (cm && (from > 5 || n - to > 5)) {
-            var cols = cm[1];
-            function more(cnt, arrow) {
-              return '<tr class="oi-more"><td colspan="' + cols + '" style="text-align:center;padding:0"><button type="button" class="oi-more-btn" ' +
-                'style="width:100%;padding:7px 10px;background:transparent;color:inherit;border:1px dashed currentColor;opacity:.75;cursor:pointer;font:inherit">' +
-                arrow + " إظهار كل السترايكات (" + cnt + " مخفية لتسريع العرض) " + arrow + "</button></td></tr>";
-            }
-            var win = (from > 0 ? more(from, "\u25B2") : "") + parts.slice(from, to).join("</tr>") + "</tr>" + (to < n ? more(n - to, "\u25BC") : "");
+        var n = parts.length, bar = -1, i;
+        for (i = 0; i < n; i++) { if (parts[i].indexOf('class="close-bar"') >= 0) { bar = i; break; } }
+        var cm = bar >= 0 ? /colspan="(\d+)"/.exec(parts[bar]) : null;
+        if (cm && n * Number(cm[1]) > OI_WIN_TRIGGER) {
+          var cols = Number(cm[1]);
+          var half = Math.max(OI_WIN_MIN_HALF, Math.min(OI_WIN_MAX_HALF, Math.floor(OI_WIN_CELLS / cols / 2)));
+          var from = Math.max(0, bar - half), to = Math.min(n, bar + half + 1);
+          if (from > 5 || n - to > 5) {
+            var win = (from > 0 ? oiMoreRowHtml(cols, from, "\u25B2") : "") + parts.slice(from, to).join("</tr>") + "</tr>" + (to < n ? oiMoreRowHtml(cols, n - to, "\u25BC") : "");
             host.innerHTML = html.slice(0, a + 7) + win + html.slice(z);
-            var btns = host.querySelectorAll(".oi-more-btn");
-            for (i = 0; i < btns.length; i++) {
-              btns[i].onclick = function () {
-                var b0 = host.querySelector(".close-bar"), y0 = b0 ? b0.getBoundingClientRect().top : null;
-                host.__oiWinFull = true;
-                renderTable();
-                try { var b1 = host.querySelector(".close-bar"); if (y0 != null && b1) window.scrollBy(0, b1.getBoundingClientRect().top - y0); } catch (e) {}
-              };
-            }
+            oiBindMore(host);
             return;
           }
         }
@@ -2372,6 +2414,7 @@ function renderSeriesTable() {
   const rkDPs = rankMap(rows.map(function (r) { return canDelta ? positiveDelta(r.puts[lastI], r.puts[prevI]) : null; }));
 
   let barDone = false;
+  const __w = oiWinPlan(host, rows, close, oiBarCols(canDelta, pullDates.length, false, (canSum ? 1 : 0) + (canGrow ? 1 : 0)));
   rows.forEach(function (r, ri) {
     if (close != null && !barDone && r.strike > close) {
       if (typeof greenBarRow === "function") {
@@ -2383,6 +2426,11 @@ function renderSeriesTable() {
           "</div></td></tr>";
       }
       barDone = true;
+    }
+    if (__w) {
+      if (ri === __w.from && __w.from > 0) html += oiMoreRowHtml(__w.cols, __w.from, "\u25B2");
+      if (ri === __w.to && __w.to < __w.n) html += oiMoreRowHtml(__w.cols, __w.n - __w.to, "\u25BC");
+      if (ri < __w.from || ri >= __w.to) return;
     }
     const zebra = ri % 2 === 1 ? " zebra" : "";
     const above = close != null && r.strike > close;
@@ -3256,10 +3304,16 @@ function renderTable() {
   const rkSP = rankMap(rows.map(function (r) { return canSigma ? sumSigmaAcrossExps(data, r.strike, "put", state.sigmaExps) : null; }));
 
   let barDone = false;
+  const __w = oiWinPlan(host, rows, close, oiBarCols(canDelta, pullDates.length, canSigma, (canSum ? 1 : 0) + (canGrow ? 1 : 0)));
   rows.forEach(function (r, ri) {
     if (close != null && !barDone && r.strike > close) {
       html += greenBarRow(canDelta, pullDates.length, close, canSigma,(canSum ? 1 : 0) + (canGrow ? 1 : 0));
       barDone = true;
+    }
+    if (__w) {
+      if (ri === __w.from && __w.from > 0) html += oiMoreRowHtml(__w.cols, __w.from, "\u25B2");
+      if (ri === __w.to && __w.to < __w.n) html += oiMoreRowHtml(__w.cols, __w.n - __w.to, "\u25BC");
+      if (ri < __w.from || ri >= __w.to) return;
     }
     const zebra = ri % 2 === 1 ? " zebra" : "";
     const above = close != null && r.strike > close;
