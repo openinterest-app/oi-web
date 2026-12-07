@@ -1869,12 +1869,25 @@ function oiWinPlan(host, rows, close, cols) {
 
 function oiMoreRowHtml(cols, cnt, arrow) {
   var dir = arrow === "\u25B2" ? "up" : "down";
-  return '<tr class="oi-more" data-dir="' + dir + '"><td colspan="' + cols + '" style="text-align:center;padding:0"><button type="button" class="oi-more-btn" ' +
-    'style="width:100%;padding:7px 10px;background:transparent;color:inherit;border:1px dashed currentColor;opacity:.75;cursor:pointer;font:inherit">' +
-    arrow + " " + cnt + " سترايك إضافي — يظهر تلقائيًا عند التمرير (أو اضغط للعرض الكامل) " + arrow + "</button></td></tr>";
+  return '<tr class="oi-more" data-dir="' + dir + '"><td colspan="' + cols + '" style="padding:2px 0;border:0;background:transparent;text-align:left"><button type="button" class="oi-more-btn" ' +
+    'style="position:sticky;left:8px;display:block;width:min(460px,calc(100vw - 56px));padding:5px 10px;background:transparent;color:inherit;border:1px dashed currentColor;border-radius:6px;opacity:.8;cursor:pointer;font:inherit;font-size:12px;text-align:center">' +
+    arrow + " " + cnt + " سترايك إضافي — يظهر تلقائيًا عند التمرير (أو اضغط للعرض الكامل)</button></td></tr>";
 }
 
-/** تمرير تلقائي: عند اقتراب سطر «إضافي» من الشاشة يُوسَّع النطاق في تلك الجهة دون أي ضغط */
+/** أقرب حاوية تمرير أفقي للجدول (لحفظ موضعها عند إعادة الرسم) */
+function oiHScroller(host) {
+  var el = host.querySelector("table");
+  while (el && el !== host.parentNode) {
+    try {
+      var ox = getComputedStyle(el).overflowX;
+      if ((ox === "auto" || ox === "scroll") && el.scrollWidth > el.clientWidth + 1) return el;
+    } catch (e) {}
+    el = el.parentNode;
+  }
+  return null;
+}
+
+/** تمرير تلقائي: عند اقتراب سطر «إضافي» من الشاشة (بتمرير عمودي فقط) يُوسَّع النطاق في تلك الجهة دون أي ضغط */
 (function () {
   var busy = false, pend = false;
   function check() {
@@ -1889,15 +1902,23 @@ function oiMoreRowHtml(cols, cnt, arrow) {
         busy = true;
         var up = rows[i].getAttribute("data-dir") === "up", step = 50;
         var b0 = host.querySelector(".close-bar"), y0 = b0 ? b0.getBoundingClientRect().top : null;
+        var hs = oiHScroller(host), sl = hs ? hs.scrollLeft : 0;
         if (up) host.__oiExU = (host.__oiExU || 0) + step; else host.__oiExD = (host.__oiExD || 0) + step;
         try { renderTable(); } catch (e) {}
+        try { var h2 = oiHScroller(host); if (h2 && sl) h2.scrollLeft = sl; } catch (e1) {}
         try { var b1 = host.querySelector(".close-bar"); if (y0 != null && b1) window.scrollBy(0, b1.getBoundingClientRect().top - y0); } catch (e2) {}
-        setTimeout(function () { busy = false; }, 150);
+        setTimeout(function () { busy = false; }, 500);
         return;
       }
     }
   }
-  document.addEventListener("scroll", function () {
+  document.addEventListener("scroll", function (ev) {
+    /* التمرير الأفقي (تحريك الجدول يمينًا/يسارًا) لا يُطلق أي تحميل: نتجاهل الحدث إن لم يتغير scrollTop */
+    var t = ev.target === document ? (document.scrollingElement || document.documentElement) : ev.target;
+    if (!t || t.scrollTop === undefined) return;
+    if (t.__oiLastTop === undefined) t.__oiLastTop = 0;
+    if (t.__oiLastTop === t.scrollTop) return;
+    t.__oiLastTop = t.scrollTop;
     if (pend) return;
     pend = true;
     (window.requestAnimationFrame || setTimeout)(check);
@@ -1909,8 +1930,10 @@ function oiBindMore(host) {
   for (i = 0; i < btns.length; i++) {
     btns[i].onclick = function () {
       var b0 = host.querySelector(".close-bar"), y0 = b0 ? b0.getBoundingClientRect().top : null;
+      var hs = oiHScroller(host), sl = hs ? hs.scrollLeft : 0;
       host.__oiWinFull = true;
       renderTable();
+      try { var h2 = oiHScroller(host); if (h2 && sl) h2.scrollLeft = sl; } catch (e1) {}
       try { var b1 = host.querySelector(".close-bar"); if (y0 != null && b1) window.scrollBy(0, b1.getBoundingClientRect().top - y0); } catch (e) {}
     };
   }
