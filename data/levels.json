@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-10T01:18:06.219178Z",
+  "updated_at": "2026-12-10T02:49:03.037118Z",
   "tickers": {
     "SPY": {
       "ticker": "SPY",
       "close": 724.75,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-10",
         "pull_date": "10-12",
-        "support": 730.0,
+        "support": 705.0,
         "resistance": 760.0,
         "prev_support": 730.0,
         "prev_resistance": 760.0,
@@ -27,7 +27,7 @@
         "exp": "2026-12-11",
         "pull_date": "10-12",
         "support": 685.0,
-        "resistance": 750.0,
+        "resistance": 745.0,
         "prev_support": 685.0,
         "prev_resistance": 750.0,
         "prev_as_of": "9-12"
@@ -185,13 +185,13 @@
     },
     "QQQ": {
       "ticker": "QQQ",
-      "close": 653.69,
+      "close": 653.6900024414062,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-10",
         "pull_date": "10-12",
-        "support": 627.0,
+        "support": 610.0,
         "resistance": 650.0,
         "prev_support": 627.0,
         "prev_resistance": 650.0,
@@ -208,8 +208,8 @@
       "weekly": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 555.0,
-        "resistance": 670.0,
+        "support": 640.0,
+        "resistance": 660.0,
         "prev_support": 555.0,
         "prev_resistance": 670.0,
         "prev_as_of": "9-12"
@@ -357,19 +357,19 @@
         },
         {
           "date": "9-12",
-          "close": 653.69
+          "close": 653.6900024414062
         },
         {
           "date": "10-12",
-          "close": 653.69
+          "close": 653.6900024414062
         }
       ]
     },
     "IWM": {
       "ticker": "IWM",
-      "close": 272.44,
+      "close": 272.44000244140625,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-10",
         "pull_date": "10-12",
@@ -390,8 +390,8 @@
       "weekly": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 259.0,
-        "resistance": 273.0,
+        "support": 262.0,
+        "resistance": 277.0,
         "prev_support": 259.0,
         "prev_resistance": 273.0,
         "prev_as_of": "9-12"
@@ -408,7 +408,7 @@
       "next_opx": {
         "exp": "2027-01-15",
         "pull_date": "10-12",
-        "support": 290.0,
+        "support": 250.0,
         "resistance": 290.0,
         "prev_support": 290.0,
         "prev_resistance": 290.0,
@@ -539,24 +539,24 @@
         },
         {
           "date": "9-12",
-          "close": 272.44
+          "close": 272.44000244140625
         },
         {
           "date": "10-12",
-          "close": 272.44
+          "close": 272.44000244140625
         }
       ]
     },
     "GLD": {
       "ticker": "GLD",
-      "close": 352.71,
+      "close": 352.7099914550781,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-10",
         "pull_date": "10-12",
-        "support": 330.0,
-        "resistance": 366.0,
+        "support": 340.0,
+        "resistance": 353.0,
         "prev_support": 330.0,
         "prev_resistance": 366.0,
         "prev_as_of": "9-12"
@@ -721,11 +721,11 @@
         },
         {
           "date": "9-12",
-          "close": 352.71
+          "close": 352.7099914550781
         },
         {
           "date": "10-12",
-          "close": 352.71
+          "close": 352.7099914550781
         }
       ]
     },
@@ -733,12 +733,12 @@
       "ticker": "SPX",
       "close": 7258.06982421875,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-10",
         "pull_date": "10-12",
         "support": 6000.0,
-        "resistance": 7500.0,
+        "resistance": 7640.0,
         "prev_support": 6000.0,
         "prev_resistance": 7500.0,
         "prev_as_of": "9-12"
@@ -755,7 +755,7 @@
         "exp": "2026-12-11",
         "pull_date": "10-12",
         "support": 6100.0,
-        "resistance": 7600.0,
+        "resistance": 7450.0,
         "prev_support": 6100.0,
         "prev_resistance": 7600.0,
         "prev_as_of": "9-12"
@@ -915,12 +915,12 @@
       "ticker": "NDX",
       "close": 26852.439453125,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-10",
         "pull_date": "10-12",
-        "support": 21000.0,
-        "resistance": 26960.0,
+        "support": 22000.0,
+        "resistance": 26930.0,
         "prev_support": 21000.0,
         "prev_resistance": 26960.0,
         "prev_as_of": "9-12"
@@ -936,8 +936,8 @@
       "weekly": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 24000.0,
-        "resistance": 26700.0,
+        "support": 19000.0,
+        "resistance": 31000.0,
         "prev_support": 24000.0,
         "prev_resistance": 26700.0,
         "prev_as_of": "9-12"
@@ -1095,9 +1095,9 @@
     },
     "AAPL": {
       "ticker": "AAPL",
-      "close": 352.27,
+      "close": 352.2699890136719,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -1267,19 +1267,19 @@
         },
         {
           "date": "9-12",
-          "close": 352.27
+          "close": 352.2699890136719
         },
         {
           "date": "10-12",
-          "close": 352.27
+          "close": 352.2699890136719
         }
       ]
     },
     "MSFT": {
       "ticker": "MSFT",
-      "close": 457.89,
+      "close": 457.8900146484375,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -1449,19 +1449,19 @@
         },
         {
           "date": "9-12",
-          "close": 457.89
+          "close": 457.8900146484375
         },
         {
           "date": "10-12",
-          "close": 457.89
+          "close": 457.8900146484375
         }
       ]
     },
     "NVDA": {
       "ticker": "NVDA",
-      "close": 132.82,
+      "close": 132.82000732421875,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -1631,24 +1631,24 @@
         },
         {
           "date": "9-12",
-          "close": 132.82
+          "close": 132.82000732421875
         },
         {
           "date": "10-12",
-          "close": 132.82
+          "close": 132.82000732421875
         }
       ]
     },
     "TSLA": {
       "ticker": "TSLA",
-      "close": 349.02,
+      "close": 349.0199890136719,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
         "support": 140.0,
-        "resistance": 420.0,
+        "resistance": 400.0,
         "prev_support": 140.0,
         "prev_resistance": 420.0,
         "prev_as_of": "9-12"
@@ -1665,7 +1665,7 @@
         "exp": "2026-12-11",
         "pull_date": "10-12",
         "support": 140.0,
-        "resistance": 420.0,
+        "resistance": 400.0,
         "prev_support": 140.0,
         "prev_resistance": 420.0,
         "prev_as_of": "9-12"
@@ -1813,24 +1813,24 @@
         },
         {
           "date": "9-12",
-          "close": 349.02
+          "close": 349.0199890136719
         },
         {
           "date": "10-12",
-          "close": 349.02
+          "close": 349.0199890136719
         }
       ]
     },
     "AMZN": {
       "ticker": "AMZN",
-      "close": 257.55,
+      "close": 257.54998779296875,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
         "support": 225.0,
-        "resistance": 265.0,
+        "resistance": 260.0,
         "prev_support": 225.0,
         "prev_resistance": 265.0,
         "prev_as_of": "9-12"
@@ -1847,7 +1847,7 @@
         "exp": "2026-12-11",
         "pull_date": "10-12",
         "support": 225.0,
-        "resistance": 265.0,
+        "resistance": 260.0,
         "prev_support": 225.0,
         "prev_resistance": 265.0,
         "prev_as_of": "9-12"
@@ -1864,7 +1864,7 @@
       "next_opx": {
         "exp": "2027-01-15",
         "pull_date": "10-12",
-        "support": 200.0,
+        "support": 220.0,
         "resistance": 300.0,
         "prev_support": 200.0,
         "prev_resistance": 300.0,
@@ -1995,23 +1995,23 @@
         },
         {
           "date": "9-12",
-          "close": 257.55
+          "close": 257.54998779296875
         },
         {
           "date": "10-12",
-          "close": 257.55
+          "close": 257.54998779296875
         }
       ]
     },
     "META": {
       "ticker": "META",
-      "close": 651.17,
+      "close": 651.1699829101562,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 660.0,
+        "support": 600.0,
         "resistance": 700.0,
         "prev_support": 660.0,
         "prev_resistance": 700.0,
@@ -2028,7 +2028,7 @@
       "weekly": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 660.0,
+        "support": 600.0,
         "resistance": 700.0,
         "prev_support": 660.0,
         "prev_resistance": 700.0,
@@ -2177,19 +2177,19 @@
         },
         {
           "date": "9-12",
-          "close": 651.17
+          "close": 651.1699829101562
         },
         {
           "date": "10-12",
-          "close": 651.17
+          "close": 651.1699829101562
         }
       ]
     },
     "GOOGL": {
       "ticker": "GOOGL",
-      "close": 282.54,
+      "close": 282.5400085449219,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -2359,24 +2359,24 @@
         },
         {
           "date": "9-12",
-          "close": 282.54
+          "close": 282.5400085449219
         },
         {
           "date": "10-12",
-          "close": 282.54
+          "close": 282.5400085449219
         }
       ]
     },
     "AVGO": {
       "ticker": "AVGO",
-      "close": 316.37,
+      "close": 316.3699951171875,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 265.0,
-        "resistance": 332.5,
+        "support": 250.0,
+        "resistance": 340.0,
         "prev_support": 265.0,
         "prev_resistance": 332.5,
         "prev_as_of": "9-12"
@@ -2392,8 +2392,8 @@
       "weekly": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 265.0,
-        "resistance": 332.5,
+        "support": 250.0,
+        "resistance": 340.0,
         "prev_support": 265.0,
         "prev_resistance": 332.5,
         "prev_as_of": "9-12"
@@ -2541,19 +2541,19 @@
         },
         {
           "date": "9-12",
-          "close": 316.37
+          "close": 316.3699951171875
         },
         {
           "date": "10-12",
-          "close": 316.37
+          "close": 316.3699951171875
         }
       ]
     },
     "MSTR": {
       "ticker": "MSTR",
-      "close": 70.1,
+      "close": 70.0999984741211,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -2723,19 +2723,19 @@
         },
         {
           "date": "9-12",
-          "close": 70.1
+          "close": 70.0999984741211
         },
         {
           "date": "10-12",
-          "close": 70.1
+          "close": 70.0999984741211
         }
       ]
     },
     "AMD": {
       "ticker": "AMD",
-      "close": 437.85,
+      "close": 437.8500061035156,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -2905,19 +2905,19 @@
         },
         {
           "date": "9-12",
-          "close": 437.85
+          "close": 437.8500061035156
         },
         {
           "date": "10-12",
-          "close": 437.85
+          "close": 437.8500061035156
         }
       ]
     },
     "MU": {
       "ticker": "MU",
-      "close": 739.08,
+      "close": 739.0800170898438,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -2947,7 +2947,7 @@
       "opx": {
         "exp": "2026-12-18",
         "pull_date": "10-12",
-        "support": 600.0,
+        "support": 400.0,
         "resistance": 1000.0,
         "prev_support": 600.0,
         "prev_resistance": 1000.0,
@@ -3087,19 +3087,19 @@
         },
         {
           "date": "9-12",
-          "close": 739.08
+          "close": 739.0800170898438
         },
         {
           "date": "10-12",
-          "close": 739.08
+          "close": 739.0800170898438
         }
       ]
     },
     "COHR": {
       "ticker": "COHR",
-      "close": 240.76,
+      "close": 240.75999450683594,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -3269,19 +3269,19 @@
         },
         {
           "date": "9-12",
-          "close": 240.76
+          "close": 240.75999450683594
         },
         {
           "date": "10-12",
-          "close": 240.76
+          "close": 240.75999450683594
         }
       ]
     },
     "SNDK": {
       "ticker": "SNDK",
-      "close": 93.42,
+      "close": 93.41999816894531,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -3451,19 +3451,19 @@
         },
         {
           "date": "9-12",
-          "close": 93.42
+          "close": 93.41999816894531
         },
         {
           "date": "10-12",
-          "close": 93.42
+          "close": 93.41999816894531
         }
       ]
     },
     "VOO": {
       "ticker": "VOO",
-      "close": 666.08,
+      "close": 666.0800170898438,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -3633,19 +3633,19 @@
         },
         {
           "date": "9-12",
-          "close": 666.08
+          "close": 666.0800170898438
         },
         {
           "date": "10-12",
-          "close": 666.08
+          "close": 666.0800170898438
         }
       ]
     },
     "SQQQ": {
       "ticker": "SQQQ",
-      "close": 44.85,
+      "close": 44.849998474121094,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -3815,19 +3815,19 @@
         },
         {
           "date": "9-12",
-          "close": 44.85
+          "close": 44.849998474121094
         },
         {
           "date": "10-12",
-          "close": 44.85
+          "close": 44.849998474121094
         }
       ]
     },
     "SPXS": {
       "ticker": "SPXS",
-      "close": 28.13,
+      "close": 28.1299991607666,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -3961,19 +3961,19 @@
         },
         {
           "date": "9-12",
-          "close": 28.13
+          "close": 28.1299991607666
         },
         {
           "date": "10-12",
-          "close": 28.13
+          "close": 28.1299991607666
         }
       ]
     },
     "XLK": {
       "ticker": "XLK",
-      "close": 160.87,
+      "close": 160.8699951171875,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -4115,19 +4115,19 @@
         },
         {
           "date": "9-12",
-          "close": 160.87
+          "close": 160.8699951171875
         },
         {
           "date": "10-12",
-          "close": 160.87
+          "close": 160.8699951171875
         }
       ]
     },
     "XLF": {
       "ticker": "XLF",
-      "close": 56.2,
+      "close": 56.20000076293945,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -4269,23 +4269,23 @@
         },
         {
           "date": "9-12",
-          "close": 56.2
+          "close": 56.20000076293945
         },
         {
           "date": "10-12",
-          "close": 56.2
+          "close": 56.20000076293945
         }
       ]
     },
     "XLV": {
       "ticker": "XLV",
-      "close": 183.81,
+      "close": 183.80999755859375,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 175.0,
+        "support": 180.0,
         "resistance": 185.0,
         "prev_support": 175.0,
         "prev_resistance": 185.0,
@@ -4302,7 +4302,7 @@
       "weekly": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 175.0,
+        "support": 180.0,
         "resistance": 185.0,
         "prev_support": 175.0,
         "prev_resistance": 185.0,
@@ -4423,19 +4423,19 @@
         },
         {
           "date": "9-12",
-          "close": 183.81
+          "close": 183.80999755859375
         },
         {
           "date": "10-12",
-          "close": 183.81
+          "close": 183.80999755859375
         }
       ]
     },
     "XLY": {
       "ticker": "XLY",
-      "close": 116.71,
+      "close": 116.70999908447266,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -4577,23 +4577,23 @@
         },
         {
           "date": "9-12",
-          "close": 116.71
+          "close": 116.70999908447266
         },
         {
           "date": "10-12",
-          "close": 116.71
+          "close": 116.70999908447266
         }
       ]
     },
     "XLP": {
       "ticker": "XLP",
-      "close": 91.39,
+      "close": 91.38999938964844,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 91.0,
+        "support": 90.0,
         "resistance": 93.0,
         "prev_support": 91.0,
         "prev_resistance": 93.0,
@@ -4610,7 +4610,7 @@
       "weekly": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 91.0,
+        "support": 90.0,
         "resistance": 93.0,
         "prev_support": 91.0,
         "prev_resistance": 93.0,
@@ -4731,19 +4731,19 @@
         },
         {
           "date": "9-12",
-          "close": 91.39
+          "close": 91.38999938964844
         },
         {
           "date": "10-12",
-          "close": 91.39
+          "close": 91.38999938964844
         }
       ]
     },
     "XLE": {
       "ticker": "XLE",
-      "close": 62.82,
+      "close": 62.81999969482422,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -4885,23 +4885,23 @@
         },
         {
           "date": "9-12",
-          "close": 62.82
+          "close": 62.81999969482422
         },
         {
           "date": "10-12",
-          "close": 62.82
+          "close": 62.81999969482422
         }
       ]
     },
     "XLI": {
       "ticker": "XLI",
-      "close": 168.58,
+      "close": 168.5800018310547,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 164.0,
+        "support": 167.0,
         "resistance": 175.0,
         "prev_support": 164.0,
         "prev_resistance": 175.0,
@@ -4918,7 +4918,7 @@
       "weekly": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
-        "support": 164.0,
+        "support": 167.0,
         "resistance": 175.0,
         "prev_support": 164.0,
         "prev_resistance": 175.0,
@@ -5039,19 +5039,19 @@
         },
         {
           "date": "9-12",
-          "close": 168.58
+          "close": 168.5800018310547
         },
         {
           "date": "10-12",
-          "close": 168.58
+          "close": 168.5800018310547
         }
       ]
     },
     "XLB": {
       "ticker": "XLB",
-      "close": 51.78,
+      "close": 51.779998779296875,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -5193,19 +5193,19 @@
         },
         {
           "date": "9-12",
-          "close": 51.78
+          "close": 51.779998779296875
         },
         {
           "date": "10-12",
-          "close": 51.78
+          "close": 51.779998779296875
         }
       ]
     },
     "XLU": {
       "ticker": "XLU",
-      "close": 43.72,
+      "close": 43.720001220703125,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -5347,19 +5347,19 @@
         },
         {
           "date": "9-12",
-          "close": 43.72
+          "close": 43.720001220703125
         },
         {
           "date": "10-12",
-          "close": 43.72
+          "close": 43.720001220703125
         }
       ]
     },
     "XLRE": {
       "ticker": "XLRE",
-      "close": 44.2,
+      "close": 44.20000076293945,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-18",
         "pull_date": "10-12",
@@ -5501,19 +5501,19 @@
         },
         {
           "date": "9-12",
-          "close": 44.2
+          "close": 44.20000076293945
         },
         {
           "date": "10-12",
-          "close": 44.2
+          "close": 44.20000076293945
         }
       ]
     },
     "XLC": {
       "ticker": "XLC",
-      "close": 111.34,
+      "close": 111.33999633789062,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -5655,24 +5655,24 @@
         },
         {
           "date": "9-12",
-          "close": 111.34
+          "close": 111.33999633789062
         },
         {
           "date": "10-12",
-          "close": 111.34
+          "close": 111.33999633789062
         }
       ]
     },
     "SMH": {
       "ticker": "SMH",
-      "close": 435.76,
+      "close": 435.760009765625,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
         "support": 300.0,
-        "resistance": 460.0,
+        "resistance": 485.0,
         "prev_support": 300.0,
         "prev_resistance": 460.0,
         "prev_as_of": "9-12"
@@ -5689,7 +5689,7 @@
         "exp": "2026-12-11",
         "pull_date": "10-12",
         "support": 300.0,
-        "resistance": 460.0,
+        "resistance": 485.0,
         "prev_support": 300.0,
         "prev_resistance": 460.0,
         "prev_as_of": "9-12"
@@ -5809,19 +5809,19 @@
         },
         {
           "date": "9-12",
-          "close": 435.76
+          "close": 435.760009765625
         },
         {
           "date": "10-12",
-          "close": 435.76
+          "close": 435.760009765625
         }
       ]
     },
     "IGV": {
       "ticker": "IGV",
-      "close": 101.23,
+      "close": 101.2300033569336,
       "as_of": "10-12",
-      "updated_at": "2026-12-09T03:16:34Z",
+      "updated_at": "2026-12-10T02:46:18Z",
       "daily": {
         "exp": "2026-12-11",
         "pull_date": "10-12",
@@ -5963,11 +5963,11 @@
         },
         {
           "date": "9-12",
-          "close": 101.23
+          "close": 101.2300033569336
         },
         {
           "date": "10-12",
-          "close": 101.23
+          "close": 101.2300033569336
         }
       ]
     }
